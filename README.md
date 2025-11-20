@@ -15,6 +15,21 @@ This repository provides an ESPHome configuration for an ESP32 paired with an LI
 - LIS3DH breakout module at I2C address `0x18` (adjust `address` if yours differs).
 - Optional status LED on GPIO 2.
 
+### Suggested pinout (ESP32-WROOM-32 dev board)
+Use the ESPHome defaults in `esphome/washer_vibration.yaml` and wire the LIS3DH to the ESP32 headers as follows:
+
+| ESP32 Pin | Signal | LIS3DH Pin | Notes |
+| --- | --- | --- | --- |
+| 3V3 | 3.3V | VCC | Power for the sensor (avoid 5V). |
+| GND | Ground | GND | Common ground between board and sensor. |
+| GPIO21 (labeled "SDA") | I2C SDA | SDA | Default SDA in ESPHome config. |
+| GPIO22 (labeled "SCL") | I2C SCL | SCL | Default SCL in ESPHome config. |
+| GPIO2 | Status LED | LED anode (through 220–330 Ω to 3.3V) | Optional heartbeat/status LED. |
+
+Notes:
+- Many LIS3DH breakout boards include onboard pull-ups on SDA/SCL; if yours does not, add 4.7 kΩ resistors from SDA and SCL to 3.3V.
+- Keep I2C wires short to reduce noise, and mount the LIS3DH firmly to the appliance so vibration transfers cleanly to the sensor.
+
 ## Setup
 1. Place your Wi-Fi credentials in `secrets.yaml` as `wifi_ssid` and `wifi_password`.
 2. Flash the ESPHome node using the provided YAML:
