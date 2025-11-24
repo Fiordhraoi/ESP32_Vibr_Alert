@@ -1,5 +1,7 @@
 # ESP32 Washer/Dryer Vibration Monitor
 
+## STATUS: This is an ongoing project and not yet tested.
+
 This repository provides an ESPHome configuration for an ESP32 paired with an LIS3DH accelerometer to detect washer/dryer activity. The node reports an `On/Off` status to Home Assistant, debounces bumps while loading, and waits through fill pauses so the cycle only turns `Off` when vibration has stopped for an extended period.
 
 ## Features
