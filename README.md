@@ -51,3 +51,6 @@ Notes:
 - A template sensor computes the magnitude of acceleration and subtracts 1g to remove gravity, leaving the vibration amplitude.
 - A template binary sensor compares the vibration amplitude to the configurable threshold; delayed filters smooth start/stop detection.
 - The binary sensor state is surfaced directly to Home Assistant and also mirrored to a text sensor for easy display.
+
+## Alternate design: SW-420 vibration sensor
+If you prefer a simpler vibration switch, see [SW-420 Vibration Sensor Build](SW420_design.md) for wiring and the dedicated ESPHome configuration in `esphome/sw420_vibration.yaml`.
